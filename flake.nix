@@ -7,19 +7,6 @@
       url = "github:hercules-ci/flake-parts";
       inputs.nixpkgs-lib.follows = "nixpkgs";
     };
-    # Runs the nix-unit suites, through its flake-parts module in dev/.
-    nix-unit = {
-      url = "github:nix-community/nix-unit";
-      inputs = {
-        nixpkgs.follows = "nixpkgs";
-        treefmt-nix.follows = "";
-        nix-github-actions.follows = "";
-      };
-    };
-    treefmt-nix = {
-      url = "github:numtide/treefmt-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
   };
 
   outputs =
@@ -33,7 +20,10 @@
 
       imports = [ flake-parts.flakeModules.partitions ];
 
-      partitions.dev.module = ./dev;
+      partitions.dev = {
+        extraInputsFlake = ./dev/_inputs;
+        module = ./dev;
+      };
 
       partitionedAttrs = {
         checks = "dev";
