@@ -2,17 +2,11 @@
 
 ## Agent skills
 
-### Issue tracker
+Shared agent workflow conventions live in `../meta/docs/agents/` in the devnix-labs workspace (`issue-tracker.md`, `triage-labels.md`, `domain.md`). Repository-specific settings:
 
-Before working with issues or specs, read the [issue tracker workflow](docs/agents/issue-tracker.md). Issues are tracked as GitHub Issues via the `gh` CLI.
-
-### Triage labels
-
-Before triaging issues or applying triage roles, read the [triage label mapping](docs/agents/triage-labels.md). Use the canonical role-to-label mapping defined there.
-
-### Domain docs
-
-Before exploring or changing code, read the glossary in [GLOSSARY.md](GLOSSARY.md) and the relevant [ADRs](docs/adr/). Read [domain guidance](docs/agents/domain.md) for vocabulary requirements and ADR conflict handling.
+- **Issue tracker**: GitHub Issues for `petohorvath/nixos-shields`; PRs as a request surface: no.
+- **Triage labels**: the five default triage roles (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`).
+- **Domain docs**: single-context layout with root [GLOSSARY.md](GLOSSARY.md) and [docs/adr/](docs/adr/).
 
 ## Development and validation
 
